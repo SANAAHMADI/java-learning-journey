@@ -1,57 +1,42 @@
 package nameageservice;
 import java.util.*;
 
-import static java.util.Collections.list;
-
 public class GetNameAgeService implements NameAgeService {
 
     private final Scanner scanner = new Scanner(System.in);
-    private final List<String> names = new ArrayList<>();
-    private final List<Integer> ages = new ArrayList<>();
+    private final ArrayList<Person> people = new ArrayList<>();
+    private final int n;
 
-    public  List<String> getName() {
-
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter 10 names: ");
-
-        for (int i = 0; i<10; i++){
-
-            System.out.print("Name" + (i+1) + ":");
-            names.add(scanner.next());
-
-        }
-
-        return names;
-
+    public GetNameAgeService(int n) {
+        this.n = n;
     }
 
-    public List<Integer> getAge () {
+    public void setPersonInfo() {
 
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter 10 ages: ");
+        for (int i = 0; i < n; i++) {
+        Person person = new Person();
 
-        for (int i = 0; i<10; i++){
+        System.out.print("Enter name: ");
+        person.setName(scanner.next());
 
-            System.out.print("Age" + (i+1) + ":");
-            ages.add(scanner.nextInt());
+        System.out.print("Enter age: ");
+        person.setAge(scanner.nextInt());
 
+        people.add(person);
         }
 
-        scanner.close();
-
-        return ages;
     }
 
     @Override
     public void print() {
 
-        System.out.print("Name And Age Dictionry: ");
+        System.out.print("Person Information: ");
 
         Map<String, Integer> map = new LinkedHashMap<>();
 
-        for (int i = 0; i<10; i++){
+        for (Person person: people){
 
-            map.put(names.get(i),ages.get(i));
+            map.put(person.getName(),person.getAge());
 
         }
 

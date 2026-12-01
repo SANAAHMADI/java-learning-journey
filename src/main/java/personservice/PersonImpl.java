@@ -8,6 +8,7 @@ public class PersonImpl implements PersonService {
     private final int n;
 
     public PersonImpl(int n) {
+
         this.n = n;
     }
 
@@ -36,11 +37,18 @@ public class PersonImpl implements PersonService {
 
         Map<String, Integer> map = new LinkedHashMap<>();
 
-        for (Person person: people){
+        for (Person person : people) {
 
-            map.put(person.getName(),person.getAge());
+            map.put(person.getName(), person.getAge());
 
         }
+//       این مدلی هم میشد نوشت ولی زیر for یه خط نارنجی داشت که تبدیلش کرد به کد بالایی.
+//        for (int i = 0; i < people.size(); i++) {
+//
+//            Person person = people.get(i);
+//            map.put(person.getName(), person.getAge());
+//
+//        }
 
         System.out.println(map);
     }

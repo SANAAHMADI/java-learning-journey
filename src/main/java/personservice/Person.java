@@ -1,4 +1,4 @@
-package nameageservice;
+package personservice;
 
 public class Person {
     String name;

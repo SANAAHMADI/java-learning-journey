@@ -1,19 +1,20 @@
-package nameageservice;
+package personservice;
 import java.util.*;
 
-public class GetNameAgeService implements NameAgeService {
+public class PersonImpl implements PersonService {
 
     private final Scanner scanner = new Scanner(System.in);
     private final ArrayList<Person> people = new ArrayList<>();
     private final int n;
 
-    public GetNameAgeService(int n) {
+    public PersonImpl(int n) {
         this.n = n;
     }
 
     public void setPersonInfo() {
 
         for (int i = 0; i < n; i++) {
+
         Person person = new Person();
 
         System.out.print("Enter name: ");
@@ -23,6 +24,7 @@ public class GetNameAgeService implements NameAgeService {
         person.setAge(scanner.nextInt());
 
         people.add(person);
+
         }
 
     }

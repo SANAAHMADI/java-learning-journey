@@ -13,7 +13,9 @@ public class PersonApp {
 
         PersonService personService = new PersonImpl(n);
 
-        personService.setPersonInfo();
+//        personService.setPersonInfo();
+        personService.setName();
+        personService.setAge();
         personService.print();
 
     }
